@@ -1,0 +1,58 @@
+# Arquivos temporários, backups e editores
+*.bak
+*.orig
+*.tmp
+*~
+*.vhd~
+*.sv~
+.Xil/
+
+# Logs e diários de ferramentas
+*.log
+*.jou
+*vivado*.debug
+*webtalk*.jou
+*_pid*.log
+*_pid*.str
+*_pid*.zip
+
+# Vivado / AMD (saídas de projeto e build)
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/
+*.xpr
+*.str
+*.wdb
+*.wcfg
+*.pbs
+vivado*.log
+vivado*.jou
+
+# IP: exemplo comum de manter apenas .xci (ajuste ao seu fluxo)
+# !ip/
+# **/ip/*/*
+# !**/*.xci
+
+# Simulação / verificação (ex.: VUnit, GHDL, ModelSim/Questa)
+vunit_out/
+work/
+transcript
+vsim.wlf
+*.vcd
+*.ghw
+
+# Quartus / Intel FPGA (se aplicável)
+db/
+incremental_db/
+output_files/
+*.qws
+*.sld
+
+# Embarcado / SoC (ex.: PetaLinux / Vitis)
+*.o
+*.a
+*.elf
+build/

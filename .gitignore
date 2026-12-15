@@ -1,58 +1,47 @@
-# Arquivos temporários, backups e editores
-*.bak
-*.orig
-*.tmp
-*~
-*.vhd~
-*.sv~
-.Xil/
+# Regra geral: entra no Git o que voce ESCREVE; fica fora o que uma
+# ferramenta GERA e pode ser recriado com um comando.
 
-# Logs e diários de ferramentas
-*.log
-*.jou
-*vivado*.debug
-*webtalk*.jou
-*_pid*.log
-*_pid*.str
-*_pid*.zip
-
-# Vivado / AMD (saídas de projeto e build)
-*.cache/
-*.hw/
-*.ip_user_files/
-*.runs/
-*.sim/
-*.srcs/
-*.xpr
-*.str
-*.wdb
-*.wcfg
-*.pbs
-vivado*.log
-vivado*.jou
-
-# IP: exemplo comum de manter apenas .xci (ajuste ao seu fluxo)
-# !ip/
-# **/ip/*/*
-# !**/*.xci
-
-# Simulação / verificação (ex.: VUnit, GHDL, ModelSim/Questa)
-vunit_out/
-work/
-transcript
-vsim.wlf
-*.vcd
-*.ghw
-
-# Quartus / Intel FPGA (se aplicável)
+# ---- Quartus Prime -------------------------------------------------
+build_*/             # build_v/, build_sv/, build_vhdl/ criadas pelo build.tcl
 db/
 incremental_db/
 output_files/
-*.qws
-*.sld
+*.qws                # estado das janelas da GUI
+greybox_tmp/
+.qsys_edit/
 
-# Embarcado / SoC (ex.: PetaLinux / Vitis)
-*.o
-*.a
-*.elf
-build/
+# ---- Questa / ModelSim ---------------------------------------------
+work/                # biblioteca compilada (vlib work)
+transcript
+*.wlf                # formas de onda
+wlf*                 # temporarios da forma de onda
+modelsim.ini         # criado pelo vmap
+*.mpf                # projeto do Questa (P11): recriado pelo .do
+*.mti
+
+# ---- Simuladores livres --------------------------------------------
+*.vvp                # Icarus: executavel da simulacao
+a.out
+*.cf                 # GHDL: indice da biblioteca (work-obj08.cf)
+obj_dir/             # Verilator
+build_oss/           # pasta do runner roda_sim.py
+
+# ---- Saidas de simulacao -------------------------------------------
+*.vcd
+*.fst
+*.ghw
+**/sim/*.csv         # dados gravados pelos testbenches (P10)
+
+# ---- Python / MATLAB / Octave --------------------------------------
+__pycache__/
+*.pyc
+*.asv                # autosave do MATLAB
+octave-workspace
+
+# ---- Sistema e editores --------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+*.bak
+*.tmp
+*~
